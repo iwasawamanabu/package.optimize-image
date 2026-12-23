@@ -1,6 +1,6 @@
 {
   "name": "@lf-dev/optimize-image",
-  "version": "0.9.22",
+  "version": "0.9.23",
   "description": "Image Optimization",
   "type": "module",
   "scripts": {
@@ -31,10 +31,10 @@
   "homepage": "https://github.com/iwasawamanabu/package.optimize-image#readme",
   "dependencies": {
     "fs-extra": "^11.2.0",
-    "glob": "^11.0.0",
-    "image-size": "^1.1.1",
+    "glob": "^14.0.9",
+    "image-size": "^2.0.3",
     "open": "^10.1.0",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.5",
     "svgo": "^3.3.2"
   },
   "devDependencies": {

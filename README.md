@@ -87,6 +87,7 @@ export default {
     },
     avif: {
       quality: 50,
+      // tune: 'ssim', // 調整方式。省略時は 'ssim'。'iq' にすると画質寄りになり容量が増えます
     },
     webp: {
       quality: 75,

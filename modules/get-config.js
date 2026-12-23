@@ -118,6 +118,8 @@ export const getConfig = async () => {
     if (!config.targetExtensions || config.targetExtensions.length === 0) {
       config.targetExtensions = ['jpg', 'jpeg', 'png', 'svg'];
     }
+    // sharp 0.35 で AVIF の既定の調整方式が 'iq' に変わり容量が増えるため、'ssim' を既定にする（encoderOptions.avif.tune で変更可）
+    config.encoderOptions = { ...config.encoderOptions, avif: { tune: 'ssim', ...config.encoderOptions?.avif } };
 
     /* return
     --------------------------------------------*/

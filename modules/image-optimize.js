@@ -3,7 +3,7 @@ import path from 'path';
 import readline from 'readline';
 //
 import fse from 'fs-extra';
-import sizeOf from 'image-size';
+import { imageSizeFromFile } from 'image-size/fromFile';
 //
 import { imageCompress } from './image-compress.js';
 import { animateProcessing } from './animate-processing.js';
@@ -97,7 +97,11 @@ export const imageOptimize = async (config, imageFileList, argv) => {
       /* file info.
       -------------------------------------------------- */
       const fileinfo = {};
-      const sizeinfo = sizeOf(file);
+      const sizeinfo = await imageSizeFromFile(file).catch((error) => {
+        // image-size 2 のエラーの文にはファイル名が無いため、どの画像かが分かるように足す
+        error.message += ` (file: ${file})`;
+        throw error;
+      });
       fileinfo.filePath = file; // 元ファイルのURL
       fileinfo.fileLabel = path.basename(file, path.extname(file)); // ファイル名を取得
       fileinfo.fileExtension = sizeinfo.type; // ファイルの拡張子を取得
