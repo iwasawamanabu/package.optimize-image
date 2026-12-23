@@ -111,7 +111,9 @@ export const imageCompress = async (config, fileinfo) => {
       if (config.Avif) {
         // Windows対応: パスを正規化
         const avifFile = publishFile.replace(`.${fileinfo.fileExtension}`, '.avif');
-        await sharp(fileinfo.filePath).withMetadata().avif(config.encoderOptions['avif']).toFile(avifFile);
+        // sharp 0.35 で既定の調整方式が 'iq' に変わり容量が増えるため、'ssim' を既定にする（encoderOptions.avif.tune で変更可）
+        const avifOptions = { tune: 'ssim', ...config.encoderOptions['avif'] };
+        await sharp(fileinfo.filePath).withMetadata().avif(avifOptions).toFile(avifFile);
 
         const avifStatAfter = await fse.stat(avifFile);
         log.push(`${highlight.Reset}Avif:${avifStatAfter.size / 1000}KB${highlight.FgYellow}(${100 - Math.ceil((avifStatAfter.size / imageStatBefore.size) * 100)}%↓)${highlight.Reset}`);
@@ -123,14 +125,14 @@ export const imageCompress = async (config, fileinfo) => {
           await sharp(fileinfo.filePath)
             .resize({ width: Math.round(fileinfo.width / 1.5) })
             .withMetadata()
-            .avif(config.encoderOptions['avif'])
+            .avif(avifOptions)
             .toFile(avif2x);
           // @1x
           const avif1x = avifFile.replace('@3x', '@1x');
           await sharp(fileinfo.filePath)
             .resize({ width: Math.round(fileinfo.width / 3) })
             .withMetadata()
-            .avif(config.encoderOptions['avif'])
+            .avif(avifOptions)
             .toFile(avif1x);
         } else if (config.resolutionScaling && fileinfo.resolutionScaling === '@2x') {
           // @1x
@@ -138,7 +140,7 @@ export const imageCompress = async (config, fileinfo) => {
           await sharp(fileinfo.filePath)
             .resize({ width: Math.round(fileinfo.width / 2) })
             .withMetadata()
-            .avif(config.encoderOptions['avif'])
+            .avif(avifOptions)
             .toFile(avif1x);
         }
       }
